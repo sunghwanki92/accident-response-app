@@ -1,15 +1,37 @@
 {
   "schemaVersion": 1,
   "status": "ok",
-  "lastAttemptAt": "2026-11-27T22:20:37.505964+09:00",
-  "lastSuccessAt": "2026-11-27T22:20:37.505964+09:00",
+  "lastAttemptAt": "2026-12-04T22:50:36.955600+09:00",
+  "lastSuccessAt": "2026-12-04T22:50:36.955600+09:00",
   "schedule": "매주 금요일 오후 1:00 (한국시간) · 실행 지연 가능",
   "mode": "metadata-only-no-ai",
   "scope": "도로교통법·교통사고처리 특례법·자동차손해배상 보장법 및 시행령·시행규칙의 최근 공포목록 각 30행(최초 기준 이후 보존). 판례·보험약관·행정규칙은 포함하지 않음.",
   "limitations": "한 개정 법령에 시행일이 여러 개일 수 있습니다. 일부 조항의 시행일이며 법 전체가 이 날짜에 모두 바뀐다는 뜻은 아닙니다. 개정 감지와 앱 안내문 반영은 별개입니다.",
   "initialized": false,
-  "newChangeCount": 0,
+  "newChangeCount": 3,
   "entries": [
+    {
+      "id": "292555:2026-12-03",
+      "name": "도로교통법 시행규칙",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "행정안전부령",
+      "number": "제658호",
+      "published": "2026-12-03",
+      "effective": "2026-12-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292555&viewCls=lsRvsDocInfoR"
+    },
+    {
+      "id": "292037:2026-12-03",
+      "name": "도로교통법 시행령",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "대통령령",
+      "number": "제36881호",
+      "published": "2026-12-01",
+      "effective": "2026-12-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292037&viewCls=lsRvsDocInfoR"
+    },
     {
       "id": "291133:2027-04-14",
       "name": "도로교통법",
@@ -96,6 +118,17 @@
       "number": "제21728호",
       "published": "2026-06-02",
       "effective": "2027-06-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286419&viewCls=lsRvsDocInfoR"
+    },
+    {
+      "id": "286419:2026-12-03",
+      "name": "도로교통법",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "법률",
+      "number": "제21728호",
+      "published": "2026-06-02",
+      "effective": "2026-12-03",
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286419&viewCls=lsRvsDocInfoR"
     },
     {
@@ -770,6 +803,46 @@
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=56029&viewCls=lsRvsDocInfoR"
     }
   ],
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "id": "292555:2026-12-03",
+      "name": "도로교통법 시행규칙",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "행정안전부령",
+      "number": "제658호",
+      "published": "2026-12-03",
+      "effective": "2026-12-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292555&viewCls=lsRvsDocInfoR",
+      "detectedAt": "2026-12-04T22:50:36.955600+09:00",
+      "reason": "새 공포 항목"
+    },
+    {
+      "id": "292037:2026-12-03",
+      "name": "도로교통법 시행령",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "대통령령",
+      "number": "제36881호",
+      "published": "2026-12-01",
+      "effective": "2026-12-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292037&viewCls=lsRvsDocInfoR",
+      "detectedAt": "2026-12-04T22:50:36.955600+09:00",
+      "reason": "새 공포 항목"
+    },
+    {
+      "id": "286419:2026-12-03",
+      "name": "도로교통법",
+      "ministry": "경찰청",
+      "amendment": "일부개정",
+      "type": "법률",
+      "number": "제21728호",
+      "published": "2026-06-02",
+      "effective": "2026-12-03",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286419&viewCls=lsRvsDocInfoR",
+      "detectedAt": "2026-12-04T22:50:36.955600+09:00",
+      "reason": "새 공포 항목"
+    }
+  ],
   "source": "https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=23&tabMenuId=123"
 }
