@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="교통사고 직후 할 일 안내, 현장 기록, 제출용 서류 초안 정리">
+<style>[data-ai-paused]{display:none!important}</style>
 <meta name="theme-color" content="#D62B2B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -960,7 +962,7 @@ body{padding-top:60px!important}
     <span class="bnav-icon">📍</span>
     <span class="bnav-label">지금 할 일</span>
   </button>
-  <button class="bnav-btn" id="bnav-ai" onclick="goPage('ai')">
+  <button class="bnav-btn" id="bnav-ai" data-ai-paused onclick="goPage('ai')">
     <span class="bnav-icon">🤖</span>
     <span class="bnav-label">AI분석</span>
   </button>
@@ -1046,11 +1048,12 @@ body{padding-top:60px!important}
     <details><summary>사진·내 차량 등 자세히 기록하기</summary><p>저장한 간단 기록을 불러와 이어서 적습니다.</p><button class="simple-secondary" onclick="openDetailedRecord()">상세 입력 열기</button><button class="simple-secondary" onclick="goPage('history')">저장한 기록 보기</button></details>
     <button class="simple-secondary" onclick="startNewSimpleRecord()">새 사고 기록 시작</button><button class="simple-secondary" onclick="startStage(2)">이전 · 보험사 연락</button>
   </section>
-  <details class="simple-info"><summary>저장한 기록 · 내 정보 · 설정</summary><button class="simple-secondary" onclick="goPage('history')">저장한 기록 보기</button><button class="simple-secondary" onclick="goPage('myinfo')">내 정보 미리 등록</button><button class="simple-secondary" onclick="goPage('settings')">백업 · AI 사용 설정</button><button class="simple-secondary" onclick="goPage('ai')">AI 참고 분석 (선택)</button></details>
+  <details class="simple-info"><summary>추후 업데이트</summary><p>AI 참고 분석은 현재 중단 상태입니다. 번호판·얼굴·연락처 등 식별정보를 가리고 전송 전에 확인하는 절차를 검증한 뒤 다시 제공할 예정입니다. 재개 일정은 정해지지 않았습니다.</p></details>
+  <details class="simple-info"><summary>저장한 기록 · 내 정보 · 설정</summary><button class="simple-secondary" onclick="goPage('history')">저장한 기록 보기</button><button class="simple-secondary" onclick="goPage('myinfo')">내 정보 미리 등록</button><button class="simple-secondary" onclick="goPage('settings')">백업 · 개인정보 설정</button></details>
   <details class="simple-info" id="law-watch-panel"><summary>법규 변경 확인 · 공식 원문</summary><div id="law-watch-body" role="status">공식 목록 확인 정보를 불러옵니다.</div><p><a href="https://www.law.go.kr/LSW/nwRvsLsPop.do" target="_blank" rel="noopener noreferrer">국가법령정보센터 최근 공포목록</a></p></details>
   <details class="simple-info"><summary>저장·개인정보·안내 출처</summary>
     <p>로그인 없이 사용합니다. 기록은 이 기기의 현재 브라우저에 저장됩니다. 다른 폰과 자동 공유되지 않으며, 브라우저 데이터 삭제 시 사라질 수 있습니다. 중요한 기록은 설정에서 백업하세요. 백업에는 API 키와 사진·영상 원본이 포함되지 않습니다.</p>
-    <p>AI는 선택 기능이며 본인 Gemini 키가 필요합니다. 직접 요청할 때만 입력 내용·첨부파일이 서비스 서버를 거쳐 Google로 전달됩니다. 위치 조회·지도는 위치 서비스를 사용하며, QR은 이 기기에서 만듭니다.</p>
+    <p>AI 분석은 잠시 중단했습니다. 사고 내용과 첨부파일은 AI로 전송되지 않습니다. 위치 조회·지도는 별도 위치 서비스를 사용하며, QR은 이 기기에서 만듭니다. QR과 백업에는 개인정보가 들어갈 수 있습니다.</p>
     <p>안전 확보·부상자 구호·현장 기록 안내는 <a href="https://accident.knia.or.kr/fault-ratio" target="_blank" rel="noopener noreferrer">손해보험협회 교통사고 대응요령</a>을 참고해 짧게 정리했습니다. 확인: 2026-11-05. 과실·법률·합의금은 확정 판단이 아닙니다.</p>
   </details>
 </main></div>
@@ -1457,7 +1460,7 @@ body{padding-top:60px!important}
 
       <!-- AI분석 / 서류 버튼 -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-        <button onclick="autoAnalyze()" style="
+        <button data-ai-paused onclick="autoAnalyze()" style="
           padding:16px 10px; border-radius:var(--radius-sm);
           border:3px solid var(--red); background:var(--red);
           font-family:'Noto Sans KR',sans-serif; font-size:15px; font-weight:900;
@@ -1476,7 +1479,7 @@ body{padding-top:60px!important}
           align-items:center; gap:6px; line-height:1.3;
         ">
           <span style="font-size:26px">📄</span>
-          <span>서류 발급</span>
+          <span>서류 초안</span>
           <span style="font-size:11px;opacity:0.85;font-weight:700">경위서·보험청구서</span>
         </button>
       </div>
@@ -1585,7 +1588,7 @@ body{padding-top:60px!important}
 <div class="page" id="page-docs">
 <div class="wrap">
   <div class="page-header">
-    <div class="page-header-badge">📄 서류 생성</div>
+    <div class="page-header-badge">📄 서류 초안</div>
     <h2>서류 자동 생성</h2>
     <p>현장기록 탭에서 입력한 정보로 서류를 자동으로 만듭니다</p>
   </div>
@@ -1748,7 +1751,7 @@ body{padding-top:60px!important}
       <label class="field-label">보험사에서 들은 말을 입력하세요</label>
       <textarea id="guard-input" placeholder="예: 담당자가 '합의금 200만원이 최대입니다. 오늘 사인하면 빠르게 처리해드릴게요'라고 했어요." rows="4"></textarea>
     </div>
-    <button class="btn-primary" style="background:var(--orange)" onclick="runGuardAI()">🛡️ 대응 방법 분석</button>
+    <button disabled class="btn-primary" style="background:var(--orange)" onclick="runGuardAI()">AI 분석 일시 중단</button>
   </div>
   <div class="ai-loading" id="guard-loading">
     <div class="spinner"></div>
@@ -1807,7 +1810,7 @@ body{padding-top:60px!important}
       <textarea id="policy-question" rows="2" placeholder="추가로 궁금한 점 (없으면 공란)"></textarea>
     </div>
   </div>
-  <button class="btn-primary" id="policy-btn" style="background:var(--blue)" onclick="runPolicyAI()">📑 보험 내용 분석 시작</button>
+  <button disabled class="btn-primary" id="policy-btn" style="background:var(--blue)" onclick="runPolicyAI()">AI 분석 일시 중단</button>
   <div class="ai-loading" id="policy-loading" style="margin-top:14px">
     <div class="spinner" style="border-top-color:var(--blue)"></div>
     <div class="loading-text">보험 약관 분석 중...</div>
@@ -1921,7 +1924,7 @@ body{padding-top:60px!important}
   <div class="page-header">
     <div class="page-header-badge" style="color:#0891B2;background:#E0F7FA;border-color:rgba(8,145,178,0.2)">🪪 공유카드</div>
     <h2>내 정보 공유 카드</h2>
-    <p>사고 현장에서 상대방에게 보여주세요. QR코드로 정보를 빠르게 공유할 수 있습니다</p>
+    <p>아래 카드가 QR에 들어가는 정보입니다. QR·이미지·PDF는 사고 당사자나 필요한 담당자에게만 전달하세요.</p>
   </div>
   <!-- 차량 선택 -->
   <div id="share-veh-selector" style="display:none;margin-bottom:12px">
@@ -1992,7 +1995,7 @@ body{padding-top:60px!important}
   <div id="rep-quota-banner" style="display:flex;align-items:center;gap:8px;background:var(--blue-bg);border:2px solid rgba(26,111,212,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--blue)">
     <span>💡</span><span id="rep-quota-msg">AI는 본인 키로 선택 사용 · 기본 기능 무료</span>
   </div>
-  <button class="btn-primary" style="background:#D97706" onclick="runRepairAI()">🔧 AI 수리비 분석</button>
+  <button disabled class="btn-primary" style="background:#D97706" onclick="runRepairAI()">AI 분석 일시 중단</button>
   <div class="ai-loading" id="rep-loading"><div class="spinner"></div><div class="loading-text">수리비 시세 분석 중...</div></div>
   <div id="rep-result" style="margin-top:14px"></div>
 </div>
@@ -2033,7 +2036,7 @@ body{padding-top:60px!important}
   <div id="stl-quota-banner" style="display:flex;align-items:center;gap:8px;background:var(--blue-bg);border:2px solid rgba(26,111,212,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--blue)">
     <span>💡</span><span id="stl-quota-msg">AI는 본인 키로 선택 사용 · 기본 기능 무료</span>
   </div>
-  <button class="btn-primary" style="background:var(--green)" onclick="runSettleAI()">💰 합의금 범위 계산</button>
+  <button disabled class="btn-primary" style="background:var(--green)" onclick="runSettleAI()">AI 분석 일시 중단</button>
   <div class="ai-loading" id="stl-loading"><div class="spinner"></div><div class="loading-text">합의금 기준 분석 중...</div></div>
   <div id="stl-result" style="margin-top:14px"></div>
 </div>
@@ -2098,15 +2101,15 @@ body{padding-top:60px!important}
   <!-- ═ AI 설정 ═ -->
   <div class="set-section" style="margin-bottom:14px">
     <div class="set-section-title" onclick="toggleSetSection('set-apikey')" style="background:#F5F3FF;border-color:rgba(124,58,237,0.2)">
-      <span style="color:#7C3AED">🔑 AI 사용 설정</span>
+      <span style="color:#7C3AED">🔑 AI 분석 중단 · 저장된 키 관리</span>
       <span class="set-toggle-icon" id="set-apikey-icon">▼</span>
     </div>
     <div class="set-section-body open" id="set-apikey">
       <div style="background:var(--blue-bg);border:2px solid rgba(26,111,212,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:12px;font-size:13px;color:var(--blue);line-height:1.7">
-        기본 안내·전화·기록·공유는 무료이며 로그인도 필요 없습니다.<br>AI 분석만 본인 Gemini API 키로 선택 사용합니다. 키와 입력 내용은 분석 요청 시 이 서비스 서버를 거쳐 Google로 전달됩니다. Google 한도·요금이 적용됩니다.
+        AI 분석은 개인정보를 보호하기 위해 잠시 중단했습니다. 안내·기록·서류 초안·공유는 계속 이용할 수 있습니다. 이전에 저장한 API 키는 아래에서 삭제할 수 있습니다.
       </div>
       <div id="quota-status-box" style="margin-bottom:12px;padding:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-weight:700"></div>
-      <div class="field">
+      <div class="field" data-ai-paused>
         <label class="field-label">Gemini API 키 (AI가 필요할 때만)</label>
         <input type="password" id="user-api-key" placeholder="AIza..." autocomplete="off">
         <div style="font-size:12px;color:var(--text3);margin-top:4px">
@@ -2114,7 +2117,7 @@ body{padding-top:60px!important}
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <button class="btn-primary" style="background:#7C3AED" onclick="saveApiKey()">💾 키 저장</button>
+        <button class="btn-primary" data-ai-paused style="background:#7C3AED" onclick="saveApiKey()">💾 키 저장</button>
         <button class="btn-secondary" onclick="clearApiKey()">🗑️ 키 삭제</button>
       </div>
       <div id="apikey-msg" style="display:none;margin-top:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:700"></div>
@@ -2130,7 +2133,7 @@ body{padding-top:60px!important}
     <div class="set-section-body" id="set-backup">
       <div style="background:var(--green-bg);border:2px solid rgba(26,150,71,0.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--green);line-height:1.7">
         📱 브라우저 캐시를 지우거나 기기를 변경할 경우 데이터가 사라질 수 있습니다.<br>
-        중요한 사고 기록은 <strong>백업 파일로 저장</strong>해두세요.
+        중요한 사고 기록은 <strong>백업 파일로 저장</strong>해두세요. 백업은 암호화되지 않으며 차량번호·연락처·보험 정보·사고 기록을 포함할 수 있습니다.
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
         <button class="btn-primary" style="background:var(--green)" onclick="exportData()">📤 데이터 내보내기</button>
@@ -2387,6 +2390,7 @@ const D = {
 
 /* ══════════════ NAV ══════════════ */
 function goPage(name) {
+  if(name==='ai'){showToast(AI_PAUSED_MESSAGE,'warn');return;}
   if(!document.getElementById('page-'+name)) return;
   if(name==='start') renderStartInsurers();
   // 이전 페이지 추적
@@ -2408,7 +2412,7 @@ function goPage(name) {
   }
 
   // 페이지 타이틀
-  const titles={start:'지금 할 일',quick:'현장기록',ai:'AI분석',docs:'서류생성',guard:'보험사대응',
+  const titles={start:'지금 할 일',quick:'현장기록',ai:'AI분석',docs:'서류 초안',guard:'보험사대응',
     policy:'보험분석',timeline:'타임라인',share:'공유카드',repair:'수리비',
     settle:'합의금',notify:'알림공유',myinfo:'내 정보',settings:'설정',history:'기록관리'};
   const titleEl = document.getElementById('nav-page-title');
@@ -4072,19 +4076,12 @@ function resetGpsBtn() {
 }
 
 /* ══════════════ API 설정 & 쿼터 ══════════════ */
-const API_BASE = '/api/ai';
+const AI_PAUSED_MESSAGE = 'AI 분석은 현재 중단되었습니다. 안내·기록·서류 초안은 계속 사용할 수 있습니다.';
 
 function getUserApiKey() {
   return localStorage.getItem('userApiKey') || '';
 }
-function saveApiKey() {
-  const key = document.getElementById('user-api-key').value.trim();
-  if (!key) { showApiKeyMsg('API 키를 입력해주세요.', 'warn'); return; }
-  if (!/^AIza[\w-]{20,100}$/.test(key)) { showApiKeyMsg('올바른 API 키 형식이 아닙니다. (Gemini: AIza...)', 'warn'); return; }
-  localStorage.setItem('userApiKey', key);
-  showApiKeyMsg('API 키가 이 브라우저에 저장되었습니다. Google 이용 한도·요금이 적용됩니다.', 'ok');
-  loadQuotaStatus();
-}
+function saveApiKey() { showApiKeyMsg(AI_PAUSED_MESSAGE,'warn'); }
 function clearApiKey() {
   localStorage.removeItem('userApiKey');
   document.getElementById('user-api-key').value = '';
@@ -4108,7 +4105,7 @@ function downloadBackup(data,prefix='사고대응_백업'){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=prefix+'_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function exportData(){downloadBackup(buildBackup());showBackupMsg('백업 다운로드를 요청했습니다. API 키·사진·영상은 제외됩니다. 파일 앱에서 확인하세요.','ok');}
+function exportData(){if(!confirm('이 기기에 저장된 사고 기록·내 정보·타임라인·설정이 암호화되지 않은 백업에 포함됩니다. 입력한 이름·연락처·차량번호·보험정보가 들어갈 수 있습니다. API 키와 사진·영상 원본은 제외됩니다. 본인만 접근할 수 있는 곳에 보관하세요. 다운로드할까요?'))return;downloadBackup(buildBackup());showBackupMsg('백업 다운로드를 요청했습니다. API 키·사진·영상은 제외됩니다. 파일 앱에서 확인하세요.','ok');}
 function validateBackup(data){
   if(!data||data._appName!=='교통사고대응'||![1,2].includes(data._version))throw new Error('잘못된 백업');
   const out={};
@@ -4135,7 +4132,7 @@ function importData(input){
   const reader=new FileReader();reader.onerror=()=>showBackupMsg('파일을 읽지 못했습니다. 기존 기록은 유지됩니다.','warn');
   reader.onload=e=>{
     let entries;try{entries=validateBackup(JSON.parse(e.target.result));}catch(err){showBackupMsg('올바른 백업 형식이 아닙니다. 기존 기록과 API 키는 바뀌지 않았습니다.','warn');return;}
-    if(!confirm('백업의 '+Object.keys(entries).length+'개 항목으로 기존 내용을 바꿉니다. 먼저 현재 데이터 백업을 다운로드합니다. API 키는 가져오지 않습니다. 계속할까요?'))return;
+    if(!confirm('백업의 '+Object.keys(entries).length+'개 항목으로 기존 내용을 바꿉니다. 먼저 현재 데이터의 암호화되지 않은 백업을 다운로드합니다. 개인정보가 포함될 수 있으니 본인만 접근할 수 있는 곳에 보관하세요. API 키는 가져오지 않습니다. 계속할까요?'))return;
     const before=buildBackup();downloadBackup(before,'사고대응_복원전');
     const previous={};try{for(const k of Object.keys(entries))previous[k]=localStorage.getItem(k);for(const [k,v]of Object.entries(entries))localStorage.setItem(k,v);}
     catch(err){for(const [k,v]of Object.entries(previous)){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(rollback){}}showBackupMsg('복원을 완료하지 못했습니다. 복원 전 백업을 보관하고 저장 공간을 확인하세요.','warn');return;}
@@ -4168,6 +4165,7 @@ async function installPWA() {
 
 /* ══════════════ 오류 메시지 한국어화 ══════════════ */
 function friendlyError(msg) {
+  if (msg===AI_PAUSED_MESSAGE) return msg;
   if (!msg) return 'AI 분석 중 오류가 발생했습니다.';
   if(msg.includes('본인 Gemini')||msg.includes('취소')||msg.includes('파일')||msg.includes('지원하지'))return escapeHTML(msg);
   if (msg.includes('quota') || msg.includes('limit') || msg.includes('exceeded')) return 'Google API 이용 한도에 도달했습니다. Google AI Studio에서 한도·요금을 확인해주세요.';
@@ -4177,8 +4175,8 @@ function friendlyError(msg) {
   return 'AI 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
 }
 async function loadQuotaStatus() {
-  const hasKey=!!getUserApiKey(),box=document.getElementById('quota-status-box');
-  const msg=hasKey?'본인 Gemini 키 사용 · Google 한도·요금 적용':'기본 기능 무료 · AI가 필요할 때만 본인 Gemini 키 등록';
+  const box=document.getElementById('quota-status-box');
+  const msg=AI_PAUSED_MESSAGE;
   if(box)box.textContent=msg;
   updateAllQuotaBanners(msg);
 }
@@ -4187,13 +4185,7 @@ function updateAllQuotaBanners(msg) {
     const el = document.getElementById(id); if(el) el.textContent = msg;
   });
 }
-async function callAI(body) {
-  const userKey=getUserApiKey();
-  if(!userKey){goPage('settings');throw new Error('본인 Gemini API 키가 필요합니다. 기본 기능은 키 없이 사용할 수 있습니다.');}
-  if(!confirm('입력한 사고 내용과 첨부 사진/서류를 Google AI로 보내 분석할까요? 개인정보를 확인한 뒤 진행하세요.'))throw new Error('분석 전송을 취소했습니다.');
-  const res=await fetch(API_BASE,{method:'POST',headers:{'Content-Type':'application/json','X-User-Api-Key':userKey},body:JSON.stringify(body),signal:AbortSignal.timeout(55000)});
-  const data=await res.json();if(!res.ok)throw new Error(data.error||'AI 오류');return data;
-}
+async function callAI() { throw new Error(AI_PAUSED_MESSAGE); }
 
 /* ══════════════ ⏱️ 타임라인 ══════════════ */
 function getTimeline() {
@@ -4380,7 +4372,7 @@ function generateShareCard() {
 }
 
 function toggleQR() {
-  if(document.getElementById('qr-section')?.style.display==='none'&&!confirm('이 QR에는 이름·전화번호·차량·보험 정보가 포함됩니다. 사고 당사자에게만 보여주세요. 계속할까요?'))return;
+  if(document.getElementById('qr-section')?.style.display==='none'&&!confirm('위 카드의 성명, 연락처, 차량번호, 차종, 보험사, 증권번호, 사고 장소와 일시가 QR에 들어갑니다. QR을 가진 누구나 볼 수 있으니 공개 게시하지 마세요. 생성할까요?'))return;
   const sec = document.getElementById('qr-section');
   const btn = document.getElementById('qr-gen-btn');
   if (!sec) return;
@@ -4410,6 +4402,7 @@ function buildQR(container, text, size) {
 }
 
 function saveQRImage() {
+  if(!confirm('QR 이미지에도 위 카드의 개인정보가 들어갑니다. 필요한 상대에게만 전달하세요. 저장할까요?'))return;
   const container = document.getElementById('qr-container');
   if (!container) return;
   // canvas 방식
@@ -4921,7 +4914,7 @@ function showRecordSummary() {
       </div>` : ''}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
         <button onclick="goPage('quick');closeRecordSummary()" style="padding:12px;border-radius:10px;border:2px solid var(--border);background:var(--bg2);font-size:13px;font-weight:800;color:var(--text);cursor:pointer;font-family:'Noto Sans KR',sans-serif">✏️ 수정하기</button>
-        <button onclick="goPage('docs');closeRecordSummary()" style="padding:12px;border-radius:10px;border:none;background:var(--blue);font-size:13px;font-weight:800;color:#fff;cursor:pointer;font-family:'Noto Sans KR',sans-serif">📄 서류 발급</button>
+        <button onclick="goPage('docs');closeRecordSummary()" style="padding:12px;border-radius:10px;border:none;background:var(--blue);font-size:13px;font-weight:800;color:#fff;cursor:pointer;font-family:'Noto Sans KR',sans-serif">📄 서류 초안</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
         <button onclick="goPage('share');closeRecordSummary()" style="padding:12px;border-radius:10px;border:2px solid #0891B2;background:#E0F7FA;font-size:13px;font-weight:800;color:#0891B2;cursor:pointer;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px">🪪 공유카드</button>

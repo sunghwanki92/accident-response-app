@@ -17,7 +17,15 @@ export function toGeminiContents(messages) {
     return {role:msg.role==='assistant'?'model':'user',parts};
   });
 }
-export default async function handler(req,res) {
+export default function handler(req,res) {
+  res.setHeader('Cache-Control','no-store');
+  if(req.method==='GET')return res.status(200).json({mode:'paused',requiresUserKey:false,basicFeaturesFree:true});
+  if(req.method==='OPTIONS')return res.status(204).end();
+  return res.status(503).json({error:'AI 분석은 현재 중단되었습니다. 사고 데이터 및 첨부파일을 AI로 보내지 않습니다.'});
+}
+
+// Kept for future work; the deployed handler above never calls this path.
+export async function handleEnabledAI(req,res) {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Vary','Origin');
   const origin=req.headers.origin;
