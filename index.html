@@ -1626,23 +1626,23 @@ body{padding-top:60px!important}
         <span style="font-size:18px;color:var(--red)">→</span>
       </a>
 
-      <a href="https://www.nhis.or.kr" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'">
         <span style="font-size:24px;flex-shrink:0">🏥</span>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:900;color:var(--text);margin-bottom:2px">진단서 · 진료비 영수증</div>
           <div style="font-size:13px;color:var(--text2)">방문 병원에서 직접 발급 — 통증 없어도 방문 권장</div>
         </div>
         <span style="font-size:13px;font-weight:700;color:var(--orange);background:#FFF4E5;padding:3px 8px;border-radius:6px;flex-shrink:0">병원 방문</span>
-      </a>
+      </div>
 
-      <a href="https://www.손해보험협회.kr" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
         <span style="font-size:24px;flex-shrink:0">🔧</span>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:900;color:var(--text);margin-bottom:2px">차량 수리 견적서</div>
           <div style="font-size:13px;color:var(--text2)">서비스센터 또는 공업사에서 발급</div>
         </div>
         <span style="font-size:13px;font-weight:700;color:var(--green);background:var(--green-bg);padding:3px 8px;border-radius:6px;flex-shrink:0">직접 방문</span>
-      </a>
+      </div>
 
       <a href="https://www.knia.or.kr" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
         <span style="font-size:24px;flex-shrink:0">📄</span>
@@ -1653,7 +1653,7 @@ body{padding-top:60px!important}
         <span style="font-size:18px;color:var(--blue)">→</span>
       </a>
 
-      <a href="https://www.bokjiro.go.kr" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--text2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <a href="https://www.klac.or.kr" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='var(--text2)'" onmouseout="this.style.borderColor='var(--border)'">
         <span style="font-size:24px;flex-shrink:0">⚖️</span>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:900;color:var(--text);margin-bottom:2px">무료 법률 구조 신청</div>
@@ -2381,9 +2381,13 @@ function showToast(msg, type='error'){
   document.body.appendChild(t);}
   t.style.background = type==='error' ? '#D62B2B' : '#1a7a3a';
   t.style.color = '#fff';
-  t.textContent=msg;t.style.opacity='1';
-  clearTimeout(t._timer);
-  t._timer=setTimeout(()=>{t.style.opacity='0';},3000);
+  t.textContent=msg;t.style.opacity='1';t.style.pointerEvents='auto';
+  clearTimeout(t._timer);clearTimeout(t._removeTimer);
+  // Fade out, then remove from the DOM so the invisible toast cannot block taps.
+  t._timer=setTimeout(()=>{
+    t.style.opacity='0';t.style.pointerEvents='none';
+    t._removeTimer=setTimeout(()=>{t.remove();},350);
+  },3000);
 }
 
 /* ══════════════ DATA ══════════════ */
@@ -3609,7 +3613,11 @@ function handlePolicyFile(e){
     const r=ev.target.result;
     policyFileBase64=r.split(',')[1];
     policyFileType=file.type;
-    if(file.type==='text/plain') document.getElementById('policy-text').value=atob(policyFileBase64);
+    if(file.type==='text/plain'||/\.txt$/i.test(file.name||'')){
+      // atob() yields Latin-1 characters, which garbles UTF-8 Korean; decode the bytes as UTF-8.
+      const bytes=Uint8Array.from(atob(policyFileBase64),c=>c.charCodeAt(0));
+      document.getElementById('policy-text').value=new TextDecoder('utf-8').decode(bytes);
+    }
     // 페이지가 바뀌었으면 복원
     if(currentPage && !currentPage.classList.contains('active')){
       document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -4743,6 +4751,7 @@ async function pickContact() {
 
 function showContactInputModal() {
   const overlay = document.createElement('div');
+  overlay.id = 'contact-input-modal';
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px';
   overlay.innerHTML = `
     <div style="background:var(--bg);border-radius:16px;padding:24px;width:100%;max-width:360px;box-shadow:0 8px 32px rgba(0,0,0,0.2)">
@@ -4756,7 +4765,7 @@ function showContactInputModal() {
         <input type="tel" id="modal-contact-phone" placeholder="010-0000-0000" style="width:100%;padding:12px;border-radius:8px;border:2px solid var(--border);background:var(--bg2);color:var(--text);font-size:15px;font-family:'Noto Sans KR',sans-serif;box-sizing:border-box">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:12px;border-radius:10px;border:2px solid var(--border);background:var(--bg2);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif">취소</button>
+        <button onclick="closeContactInputModal()" style="padding:12px;border-radius:10px;border:2px solid var(--border);background:var(--bg2);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif">취소</button>
         <button onclick="applyContactModal()" style="padding:12px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif">확인</button>
       </div>
     </div>`;
@@ -4764,12 +4773,16 @@ function showContactInputModal() {
   setTimeout(() => document.getElementById('modal-contact-name')?.focus(), 100);
 }
 
+function closeContactInputModal() {
+  document.getElementById('contact-input-modal')?.remove();
+}
+
 function applyContactModal() {
   const name = document.getElementById('modal-contact-name')?.value.trim() || '';
   const phone = document.getElementById('modal-contact-phone')?.value.trim() || '';
   if (name) document.getElementById('ntf-name').value = name;
   if (phone) document.getElementById('ntf-phone').value = phone;
-  document.querySelector('div[style*="position:fixed"][style*="z-index:600"]')?.remove();
+  closeContactInputModal();
   if (name || phone) generateNotifyMsg();
 }
 
@@ -4898,27 +4911,27 @@ function showRecordSummary() {
     body.innerHTML = `
       <div style="margin-bottom:12px">
         <div style="font-size:11px;font-weight:900;color:var(--red);letter-spacing:1px;margin-bottom:6px">🚗 사고 기본</div>
-        ${escapeHTML(row('유형', data.types?.join(', ')))}
-        ${escapeHTML(row('일시', dt))}
-        ${escapeHTML(row('장소', data.location))}
-        ${escapeHTML(row('날씨', data.weather))}
+        ${row('유형', data.types?.join(', '))}
+        ${row('일시', dt)}
+        ${row('장소', data.location)}
+        ${row('날씨', data.weather)}
       </div>
       <div style="margin-bottom:12px">
         <div style="font-size:11px;font-weight:900;color:var(--blue);letter-spacing:1px;margin-bottom:6px">👤 내 차량</div>
-        ${escapeHTML(row('번호판', data.myPlate, 'var(--blue)'))}
-        ${escapeHTML(row('차종', data.myCar))}
-        ${escapeHTML(row('이름', data.myName))}
-        ${escapeHTML(row('연락처', data.myPhone))}
-        ${escapeHTML(row('보험사', data.myInsurer))}
+        ${row('번호판', data.myPlate, 'var(--blue)')}
+        ${row('차종', data.myCar)}
+        ${row('이름', data.myName)}
+        ${row('연락처', data.myPhone)}
+        ${row('보험사', data.myInsurer)}
       </div>
       ${(data.opPlate||data.opName) ? `
       <div style="margin-bottom:12px">
         <div style="font-size:11px;font-weight:900;color:var(--orange);letter-spacing:1px;margin-bottom:6px">🚙 상대방</div>
-        ${escapeHTML(row('번호판', data.opPlate, 'var(--orange)'))}
-        ${escapeHTML(row('차종', data.opCar))}
-        ${escapeHTML(row('이름', data.opName))}
-        ${escapeHTML(row('연락처', data.opPhone))}
-        ${escapeHTML(row('보험사', data.opInsurer))}
+        ${row('번호판', data.opPlate, 'var(--orange)')}
+        ${row('차종', data.opCar)}
+        ${row('이름', data.opName)}
+        ${row('연락처', data.opPhone)}
+        ${row('보험사', data.opInsurer)}
       </div>` : ''}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
         <button onclick="goPage('quick');closeRecordSummary()" style="padding:12px;border-radius:10px;border:2px solid var(--border);background:var(--bg2);font-size:13px;font-weight:800;color:var(--text);cursor:pointer;font-family:'Noto Sans KR',sans-serif">✏️ 수정하기</button>
@@ -5013,21 +5026,40 @@ function initSimpleStart(){
   renderStartInsurers();
   try{const d=JSON.parse(localStorage.getItem('accidentQuickDraft')||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))simpleDraft=d;}catch(e){}
   for(const k of ['location','plate','desc']){const el=document.getElementById('simple-'+k);el.value=typeof simpleDraft[k]==='string'?simpleDraft[k]:'';el.addEventListener('input',saveSimpleDraft);}
+  // 복원: 임시저장에 남긴 보험사 선택을 드롭다운에 되살린다(새로고침 후 초기화 방지).
+  const insSel=document.getElementById('start-insurer');
+  if(insSel){
+    const saved=typeof simpleDraft.insurer==='string'?simpleDraft.insurer:'';
+    if(saved&&Array.from(insSel.options).some(o=>o.value===saved))insSel.value=saved;
+    insSel.addEventListener('change',saveSimpleInsurer);
+    updateStartInsurerCall();
+  }
   // Korean status also distinguishes draft from a completed saved record.
   if(simpleDraft.datetime)document.getElementById('simple-draft-status').textContent='이전 입력을 이어서 작성합니다. 아래 저장 버튼을 눌러 기록에 남기세요.';
   const logo=document.querySelector('.nav-logo');if(logo){logo.setAttribute('role','button');logo.tabIndex=0;logo.setAttribute('aria-label','현재 사고 기록 요약');logo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showRecordSummary();}};}
   document.querySelector('.sos-main-btn')?.setAttribute('aria-label','긴급 전화 열기');
 }
+function saveSimpleInsurer(){
+  const sel=document.getElementById('start-insurer');
+  if(!sel)return '';
+  const val=sel.value||'';
+  // 빈 선택('보험사 선택')은 임시저장의 값을 지우지 않는다.
+  if(val)simpleDraft.insurer=val;
+  return val;
+}
 function saveSimpleDraft(){
   simpleDraft.datetime ||= new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
   for(const k of ['location','plate','desc'])simpleDraft[k]=document.getElementById('simple-'+k).value;
+  saveSimpleInsurer();
   const el=document.getElementById('simple-draft-status');
   try{localStorage.setItem('accidentQuickDraft',JSON.stringify(simpleDraft));el.textContent='입력 임시 저장됨 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});return true;}
   catch(e){el.textContent='저장 공간이 부족하거나 저장이 차단됐습니다. 내용을 복사해 보관하세요.';return false;}
 }
 function simpleRecordData(){
   const base={types:[],weather:'',datetime:'',location:'',myPlate:'',myCar:'',myName:'',myPhone:'',myInsurer:'',myPolicy:'',damages:[],opPlate:'',opCar:'',opName:'',opPhone:'',opInsurer:'',opPolicy:'',witness:'',myInjury:'',opInjury:'',injuryDetail:'',reports:[],desc:'',blackbox:''};
-  return Object.assign(base,{datetime:simpleDraft.datetime,location:simpleDraft.location||'',opPlate:simpleDraft.plate||'',desc:simpleDraft.desc||'',myInsurer:document.getElementById('start-insurer').value});
+  const insSel=document.getElementById('start-insurer');
+  const insurer=(insSel&&insSel.value)||(typeof simpleDraft.insurer==='string'?simpleDraft.insurer:'')||D.myInsurer||'';
+  return Object.assign(base,{datetime:simpleDraft.datetime,location:simpleDraft.location||'',opPlate:simpleDraft.plate||'',desc:simpleDraft.desc||'',myInsurer:insurer});
 }
 function saveSimpleRecord(){
   if(!saveSimpleDraft())return false;
